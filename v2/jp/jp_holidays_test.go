@@ -224,3 +224,16 @@ func TestHolidays(t *testing.T) {
 		}
 	}
 }
+
+// TestVernalEquinoxDayCalcNoSideEffect verifies that calculating Vernal Equinox
+// Day does not mutate the shared exported Holiday. The calc function used to
+// alias the Holiday pointer instead of copying the struct, so each call wrote
+// the computed day back into the shared VernalEquinoxDay. That corrupted the
+// value seen by concurrent callers calculating other years (a data race) and
+// left observable state on the package-level variable.
+func TestVernalEquinoxDayCalcNoSideEffect(t *testing.T) {
+	VernalEquinoxDay.Calc(2024)
+	if VernalEquinoxDay.Day != 0 {
+		t.Errorf("VernalEquinoxDay.Day was mutated to %d by Calc; the exported Holiday must not be modified", VernalEquinoxDay.Day)
+	}
+}
