@@ -42,6 +42,11 @@ var (
 		Func:    cal.CalcWeekdayOffset,
 	}
 
+	// GoodFriday represents Good Friday on the Friday before Easter.
+	// It is not a federal holiday, so it is not part of Holidays. Some states
+	// and the U.S. stock markets observe it.
+	GoodFriday = aa.GoodFriday.Clone(&cal.Holiday{Name: "Good Friday", Type: cal.ObservanceReligious})
+
 	// MemorialDay represents Memorial Day on the last Monday in May
 	MemorialDay = &cal.Holiday{
 		Name:    "Memorial Day",
