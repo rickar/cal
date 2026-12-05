@@ -71,10 +71,10 @@ var (
 		Month:    time.March,
 		Observed: weekendAlt,
 		Func: func(h *cal.Holiday, year int) time.Time {
-			holiday := h
+			holiday := *h
 			holiday.Day = calcVernalEquinoxDate(year)
 
-			return cal.CalcDayOfMonth(holiday, year)
+			return cal.CalcDayOfMonth(&holiday, year)
 		},
 	}
 
