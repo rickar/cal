@@ -110,6 +110,7 @@ var (
 		EasterMonday,
 		AnzacDay,
 		QueensBirthday,
+		Matariki,
 		LabourDay,
 		ChristmasDay,
 		BoxingDay,
