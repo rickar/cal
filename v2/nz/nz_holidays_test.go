@@ -110,7 +110,7 @@ func TestHolidays(t *testing.T) {
 		{BoxingDay, 2021, d(2021, 12, 26), d(2021, 12, 28)},
 		{BoxingDay, 2022, d(2022, 12, 26), d(2022, 12, 27)},
 
-		{Matariki, 2021, d(2022, 6, 24), d(2022, 6, 24)},
+		{Matariki, 2021, time.Time{}, time.Time{}},
 		{Matariki, 2022, d(2022, 6, 24), d(2022, 6, 24)},
 		{Matariki, 2023, d(2023, 7, 14), d(2023, 7, 14)},
 		{Matariki, 2024, d(2024, 6, 28), d(2024, 6, 28)},
@@ -121,6 +121,8 @@ func TestHolidays(t *testing.T) {
 		{Matariki, 2029, d(2029, 7, 6), d(2029, 7, 6)},
 		{Matariki, 2030, d(2030, 6, 21), d(2030, 6, 21)},
 		{Matariki, 2031, d(2031, 7, 11), d(2031, 7, 11)},
+		{Matariki, 2052, d(2052, 6, 21), d(2052, 6, 21)},
+		{Matariki, 2053, time.Time{}, time.Time{}},
 	}
 
 	for _, test := range tests {
@@ -130,6 +132,32 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestCalendar(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(Holidays...)
+
+	tests := []struct {
+		date    time.Time
+		wantAct bool
+	}{
+		// Matariki is a public holiday from 2022
+		{d(2022, 6, 24), true},
+		{d(2026, 7, 10), true},
+		{d(2052, 6, 21), true},
+		// 24 June is not a holiday in years without a Matariki date
+		{d(2021, 6, 24), false},
+		{d(2026, 6, 24), false},
+		{d(2053, 6, 24), false},
+	}
+
+	for _, test := range tests {
+		gotAct, _, _ := c.IsHoliday(test.date)
+		if gotAct != test.wantAct {
+			t.Errorf("%s: got actual: %t, want: %t", test.date.Format("2006-01-02"), gotAct, test.wantAct)
 		}
 	}
 }

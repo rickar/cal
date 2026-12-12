@@ -51,9 +51,8 @@ var matarikiDates = map[int]time.Time{
 func CalcMatarikiOffset(h *cal.Holiday, year int) time.Time {
 	tm, ok := matarikiDates[year]
 	if !ok {
-		// return the first Matariki day
-		tm, _ = matarikiDates[2022]
-		return tm
+		// no Matariki holiday before 2022 or after the last published date
+		return time.Time{}
 	}
 	return tm.Add(time.Duration(h.Offset) * 24 * time.Hour)
 }
