@@ -139,3 +139,29 @@ func TestHolidays(t *testing.T) {
 		}
 	}
 }
+
+func TestOneOffBankHolidays(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(Holidays...)
+
+	tests := []struct {
+		date    time.Time
+		holiday bool
+	}{
+		{d(2002, 5, 27), false}, // Spring Bank Holiday moved to 4-Jun
+		{d(2002, 6, 3), true},   // Golden Jubilee of Elizabeth II
+		{d(2002, 6, 4), true},   // Spring Bank Holiday
+		{d(2011, 4, 29), true},  // Wedding of Prince William and Catherine Middleton
+		{d(2012, 5, 28), false}, // Spring Bank Holiday moved to 4-Jun
+		{d(2012, 6, 4), true},   // Spring Bank Holiday
+		{d(2012, 6, 5), true},   // Diamond Jubilee of Elizabeth II
+		{d(2022, 9, 19), true},  // State Funeral of Queen Elizabeth II
+	}
+
+	for _, test := range tests {
+		_, observed, h := c.IsHoliday(test.date)
+		if observed != test.holiday {
+			t.Errorf("%s: got holiday %t (%v), want %t", test.date.Format("2006-01-02"), observed, h, test.holiday)
+		}
+	}
+}

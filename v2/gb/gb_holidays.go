@@ -69,7 +69,29 @@ var (
 		Weekday: time.Monday,
 		Offset:  -1,
 		Func:    cal.CalcWeekdayOffset,
-		Except:  []int{2022},
+		Except:  []int{2002, 2012, 2022},
+	}
+
+	// SpringHoliday2002 represents Spring Bank Holiday in 2002 only on 4-Jun
+	SpringHoliday2002 = &cal.Holiday{
+		Name:      "Spring Bank Holiday",
+		Type:      cal.ObservanceBank,
+		Month:     time.June,
+		Day:       4,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2002,
+		EndYear:   2002,
+	}
+
+	// SpringHoliday2012 represents Spring Bank Holiday in 2012 only on 4-Jun
+	SpringHoliday2012 = &cal.Holiday{
+		Name:      "Spring Bank Holiday",
+		Type:      cal.ObservanceBank,
+		Month:     time.June,
+		Day:       4,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2012,
+		EndYear:   2012,
 	}
 
 	// SpringHoliday2022 represents Spring Bank Holiday in 2022 only on 2-Jun
@@ -89,6 +111,52 @@ var (
 		Type:      cal.ObservanceBank,
 		Month:     time.June,
 		Day:       3,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2022,
+		EndYear:   2022,
+	}
+
+	// GoldenJubilee represents the Golden Jubilee Bank Holiday in 2002 only on 3-Jun
+	GoldenJubilee = &cal.Holiday{
+		Name:      "Golden Jubilee Bank Holiday",
+		Type:      cal.ObservanceBank,
+		Month:     time.June,
+		Day:       3,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2002,
+		EndYear:   2002,
+	}
+
+	// RoyalWedding represents the bank holiday for the wedding of Prince William
+	// and Catherine Middleton in 2011 only on 29-Apr
+	RoyalWedding = &cal.Holiday{
+		Name:      "Royal Wedding",
+		Type:      cal.ObservanceBank,
+		Month:     time.April,
+		Day:       29,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2011,
+		EndYear:   2011,
+	}
+
+	// DiamondJubilee represents the Diamond Jubilee Bank Holiday in 2012 only on 5-Jun
+	DiamondJubilee = &cal.Holiday{
+		Name:      "Diamond Jubilee Bank Holiday",
+		Type:      cal.ObservanceBank,
+		Month:     time.June,
+		Day:       5,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2012,
+		EndYear:   2012,
+	}
+
+	// StateFuneral represents the bank holiday for the State Funeral of Queen
+	// Elizabeth II in 2022 only on 19-Sep
+	StateFuneral = &cal.Holiday{
+		Name:      "State Funeral of Queen Elizabeth II",
+		Type:      cal.ObservanceBank,
+		Month:     time.September,
+		Day:       19,
 		Func:      cal.CalcDayOfMonth,
 		StartYear: 2022,
 		EndYear:   2022,
@@ -132,10 +200,16 @@ var (
 		EarlyMay,
 		VEDay,
 		CoronationDay,
+		RoyalWedding,
 		SpringHoliday,
+		SpringHoliday2002,
+		SpringHoliday2012,
 		SpringHoliday2022,
+		GoldenJubilee,
+		DiamondJubilee,
 		PlatinumJubilee,
 		SummerHoliday,
+		StateFuneral,
 		ChristmasDay,
 		BoxingDay,
 	}
