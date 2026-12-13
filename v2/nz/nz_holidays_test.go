@@ -152,6 +152,9 @@ func TestCalendar(t *testing.T) {
 		{d(2021, 6, 24), false},
 		{d(2026, 6, 24), false},
 		{d(2053, 6, 24), false},
+		// Queen Elizabeth II Memorial Day was a public holiday in 2022 only
+		{d(2022, 9, 26), true},
+		{d(2023, 9, 25), false},
 	}
 
 	for _, test := range tests {
