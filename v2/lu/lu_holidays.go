@@ -20,6 +20,16 @@ var (
 	// DagVunAarbecht represents Labor Day on the first Monday in May
 	DagVunAarbecht = aa.WorkersDay.Clone(&cal.Holiday{Name: "Dag vun der Aarbecht", Type: cal.ObservancePublic})
 
+	// Europadag represents Europe Day on 9-May, a public holiday since 2019
+	Europadag = &cal.Holiday{
+		Name:      "Europadag",
+		Type:      cal.ObservancePublic,
+		StartYear: 2019,
+		Month:     time.May,
+		Day:       9,
+		Func:      cal.CalcDayOfMonth,
+	}
+
 	// ChristiHimmelfaart represents Ascension Day on the 39th day after Easter
 	ChristiHimmelfaart = aa.AscensionDay.Clone(&cal.Holiday{Name: "Christi Himmelfaart", Type: cal.ObservancePublic})
 
@@ -52,6 +62,7 @@ var (
 		NeitJoer,
 		Ouschtermeindeg,
 		DagVunAarbecht,
+		Europadag,
 		ChristiHimmelfaart,
 		Pengschtméindeg,
 		Nationalfeierdag,

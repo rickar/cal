@@ -47,6 +47,12 @@ func TestHolidays(t *testing.T) {
 		{DagVunAarbecht, 2021, d(2021, 5, 1), d(2021, 5, 1)},
 		{DagVunAarbecht, 2022, d(2022, 5, 1), d(2022, 5, 1)},
 
+		{Europadag, 2018, time.Time{}, time.Time{}},
+		{Europadag, 2019, d(2019, 5, 9), d(2019, 5, 9)},
+		{Europadag, 2020, d(2020, 5, 9), d(2020, 5, 9)},
+		{Europadag, 2021, d(2021, 5, 9), d(2021, 5, 9)},
+		{Europadag, 2022, d(2022, 5, 9), d(2022, 5, 9)},
+
 		{ChristiHimmelfaart, 2015, d(2015, 5, 14), d(2015, 5, 14)},
 		{ChristiHimmelfaart, 2016, d(2016, 5, 5), d(2016, 5, 5)},
 		{ChristiHimmelfaart, 2017, d(2017, 5, 25), d(2017, 5, 25)},
@@ -118,6 +124,28 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestCalendar(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(Holidays...)
+
+	tests := []struct {
+		date    time.Time
+		wantAct bool
+	}{
+		// Europe Day is a public holiday from 2019
+		{d(2018, 5, 9), false},
+		{d(2019, 5, 9), true},
+		{d(2025, 5, 9), true},
+	}
+
+	for _, test := range tests {
+		gotAct, _, _ := c.IsHoliday(test.date)
+		if gotAct != test.wantAct {
+			t.Errorf("%s: got actual: %t, want: %t", test.date.Format("2006-01-02"), gotAct, test.wantAct)
 		}
 	}
 }
