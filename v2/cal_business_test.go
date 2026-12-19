@@ -106,6 +106,9 @@ func TestIsWorkTime(t *testing.T) {
 	cal1 := NewBusinessCalendar()
 	cal2 := NewBusinessCalendar()
 	cal3 := NewBusinessCalendar()
+	sameHour := NewBusinessCalendar()
+	adjacentHours := NewBusinessCalendar()
+	sameSecond := NewBusinessCalendar()
 	cal2.WorkdayStartFunc = func(date time.Time) time.Time {
 		return time.Date(date.Year(), date.Month(), date.Day(), date.Day()%12, 30, 0, 0, time.UTC)
 	}
@@ -115,6 +118,14 @@ func TestIsWorkTime(t *testing.T) {
 	cal3.SetWorkday(time.Thursday, true)
 	cal3.SetWorkday(time.Friday, true)
 	cal3.SetWorkHours(6*time.Hour, 24*time.Hour)
+	sameHour.SetWorkHours(9*time.Hour+10*time.Minute, 9*time.Hour+50*time.Minute)
+	adjacentHours.SetWorkHours(9*time.Hour+59*time.Minute, 10*time.Hour+time.Minute)
+	sameSecond.WorkdayStartFunc = func(date time.Time) time.Time {
+		return dt(2020, 4, 1, 9, 30).Add(100 * time.Millisecond)
+	}
+	sameSecond.WorkdayEndFunc = func(date time.Time) time.Time {
+		return dt(2020, 4, 1, 9, 30).Add(900 * time.Millisecond)
+	}
 
 	tests := []struct {
 		c    *BusinessCalendar
@@ -133,6 +144,21 @@ func TestIsWorkTime(t *testing.T) {
 
 		{cal3, dt(2023, 10, 19, 23, 59), true},
 		{cal3, dt(2023, 10, 20, 0, 0), false},
+
+		{sameHour, dts(2020, 4, 1, 9, 9, 59), false},
+		{sameHour, dts(2020, 4, 1, 9, 10, 0), true},
+		{sameHour, dts(2020, 4, 1, 9, 30, 0), true},
+		{sameHour, dts(2020, 4, 1, 9, 50, 0), true},
+		{sameHour, dts(2020, 4, 1, 9, 50, 1), false},
+
+		{adjacentHours, dts(2020, 4, 1, 9, 58, 59), false},
+		{adjacentHours, dts(2020, 4, 1, 9, 59, 0), true},
+		{adjacentHours, dts(2020, 4, 1, 10, 1, 0), true},
+		{adjacentHours, dts(2020, 4, 1, 10, 1, 1), false},
+
+		{sameSecond, dts(2020, 4, 1, 9, 29, 59), false},
+		{sameSecond, dt(2020, 4, 1, 9, 30).Add(500 * time.Millisecond), true},
+		{sameSecond, dts(2020, 4, 1, 9, 30, 1), false},
 	}
 
 	for i, test := range tests {
