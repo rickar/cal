@@ -81,6 +81,18 @@ var (
 		Func: CalcMatarikiOffset,
 	}
 
+	// QueenElizabethIIMemorialDay represents the public holiday to mark the death
+	// of Queen Elizabeth II in 2022 only on 26-Sep
+	QueenElizabethIIMemorialDay = &cal.Holiday{
+		Name:      "Queen Elizabeth II Memorial Day",
+		Type:      cal.ObservancePublic,
+		Month:     time.September,
+		Day:       26,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2022,
+		EndYear:   2022,
+	}
+
 	// LabourDay represents Labour Day on the fourth Monday in October
 	LabourDay = &cal.Holiday{
 		Name:    "Labour Day",
@@ -111,6 +123,7 @@ var (
 		AnzacDay,
 		QueensBirthday,
 		Matariki,
+		QueenElizabethIIMemorialDay,
 		LabourDay,
 		ChristmasDay,
 		BoxingDay,
