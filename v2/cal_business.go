@@ -138,11 +138,16 @@ func (c *BusinessCalendar) IsWorkTime(date time.Time) bool {
 	startHour, startMinute, startSecond := c.start(date)
 	endHour, endMinute, endSecond := c.end(date)
 	h, m, s := date.Clock()
-	return (h == startHour && m == startMinute && s >= startSecond) ||
-		(h == startHour && m > startMinute) ||
-		(h > startHour && h < endHour) ||
-		(h == endHour && m < endMinute) ||
-		(h == endHour && m == endMinute && s <= endSecond)
+	start := startMinute*60 + startSecond
+	end := endMinute*60 + endSecond
+	now := m*60 + s
+	inStartHour := h == startHour && now >= start
+	inEndHour := h == endHour && now <= end
+	// Within a single hour, both bounds must hold at once.
+	if startHour == endHour {
+		return inStartHour && inEndHour
+	}
+	return inStartHour || (h > startHour && h < endHour) || inEndHour
 }
 
 // WorkdaysRemain reports the total number of remaining workdays in the month
