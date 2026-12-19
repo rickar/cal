@@ -245,6 +245,52 @@ func TestWorkdaysRemain(t *testing.T) {
 	}
 }
 
+func TestWorkdaysRemainMidnightDaylightSaving(t *testing.T) {
+	c := NewBusinessCalendar()
+	c.SetWorkday(time.Saturday, true)
+
+	// Midnight on the following Sunday does not exist. The starting
+	// Saturday must not be counted again when stepping to Sunday.
+	for _, test := range []struct {
+		zone string
+		date time.Time
+		want int
+	}{
+		{"America/Santiago", d(2022, 9, 10), 17},
+		{"America/Asuncion", d(2023, 9, 30), 0},
+	} {
+		loc, err := time.LoadLocation(test.zone)
+		if err != nil {
+			t.Fatal(err)
+		}
+		year, month, day := test.date.Date()
+		date := time.Date(year, month, day, 0, 0, 0, 0, loc)
+		if got := c.WorkdaysRemain(date); got != test.want {
+			t.Errorf("WorkdaysRemain(%s): got %d, want %d", date, got, test.want)
+		}
+	}
+}
+
+func TestWorkdaysRemainSkippedDate(t *testing.T) {
+	// Samoa skipped December 30, 2011. Only the 31st remains.
+	loc, err := time.LoadLocation("Pacific/Apia")
+	if err != nil {
+		t.Fatal(err)
+	}
+	start := time.Date(2011, 12, 29, 9, 15, 0, 0, loc)
+	want := time.Date(2011, 12, 31, 9, 15, 0, 0, loc)
+	c := NewBusinessCalendar()
+	c.WorkdayFunc = func(date time.Time) bool {
+		if date != want {
+			t.Fatalf("unexpected workday check: got %s, want %s", date, want)
+		}
+		return true
+	}
+	if got := c.WorkdaysRemain(start); got != 1 {
+		t.Errorf("WorkdaysRemain(%s): got %d, want 1", start, got)
+	}
+}
+
 func TestWorkdaysInMonth(t *testing.T) {
 	c := NewBusinessCalendar()
 	hol := &Holiday{
