@@ -154,15 +154,20 @@ func (c *BusinessCalendar) IsWorkTime(date time.Time) bool {
 // for the given date.
 func (c *BusinessCalendar) WorkdaysRemain(date time.Time) int {
 	n := 0
-	month := date.Month()
-	date = date.AddDate(0, 0, 1)
-	for ; month == date.Month(); date = date.AddDate(0, 0, 1) {
-		if c.IsWorkday(date) {
+	year, month, start := date.Date()
+	last := time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	for day := start + 1; day <= last; day++ {
+		next := date.AddDate(0, 0, day-start)
+		// A skipped midnight can normalize to the preceding date.
+		// Retry at noon, skipping the date if it was omitted entirely.
+		if next.Day() != day {
+			next = time.Date(year, month, day, 12, 0, 0, 0, date.Location())
+		}
+		if next.Day() == day && c.IsWorkday(next) {
 			n++
 		}
 	}
 	return n
-
 }
 
 // WorkdaysInMonth reports the total number of workdays for the given year and
