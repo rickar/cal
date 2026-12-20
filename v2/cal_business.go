@@ -355,6 +355,19 @@ func (c *BusinessCalendar) NextWorkdayEnd(date time.Time) time.Time {
 	return c.WorkdayEnd(t)
 }
 
+// workTimeAtOrAfter uses exact workday boundaries for duration arithmetic.
+// IsWorkTime compares whole seconds and can include time just outside them.
+func (c *BusinessCalendar) workTimeAtOrAfter(t time.Time) time.Time {
+	if !c.IsWorkday(t) || t.After(c.WorkdayEnd(t)) {
+		return c.NextWorkdayStart(t)
+	}
+	start := c.WorkdayStart(t)
+	if t.Before(start) {
+		return start
+	}
+	return t
+}
+
 // WorkHoursInRange reports the working hours between the given start and end
 // dates.
 func (c *BusinessCalendar) WorkHoursInRange(start, end time.Time) time.Duration {
@@ -363,23 +376,7 @@ func (c *BusinessCalendar) WorkHoursInRange(start, end time.Time) time.Duration 
 		start, end = end, start
 	}
 
-	var current time.Time
-	if c.IsWorkTime(start) {
-		current = start
-	} else {
-		dayStart := c.WorkdayStart(start)
-		if dayStart.IsZero() {
-			current = c.NextWorkdayStart(start)
-		} else {
-			dayEnd := c.WorkdayEnd(start)
-			if start.After(dayEnd) {
-				current = c.NextWorkdayStart(start)
-			} else {
-				current = dayStart
-			}
-		}
-	}
-
+	current := c.workTimeAtOrAfter(start)
 	for current.Before(end) {
 		dayEnd := c.WorkdayEnd(current)
 		last := MinTime(dayEnd, end)
@@ -398,19 +395,7 @@ func (c *BusinessCalendar) AddWorkHours(date time.Time, worked time.Duration) ti
 		return date
 	}
 
-	start := date
-	if !c.IsWorkday(start) {
-		start = c.NextWorkdayStart(start)
-	} else if !c.IsWorkTime(start) {
-		dayStart := c.WorkdayStart(start)
-		dayEnd := c.WorkdayEnd(start)
-		if start.Before(dayStart) {
-			start = dayStart
-		} else if start.After(dayEnd) {
-			start = c.NextWorkdayStart(start)
-		}
-	}
-
+	start := c.workTimeAtOrAfter(date)
 	var r time.Time
 	for worked > 0 {
 		dayEnd := c.WorkdayEnd(start)

@@ -802,3 +802,49 @@ func TestRangeCountsMidnightDaylightSaving(t *testing.T) {
 		})
 	}
 }
+
+func TestWorkHoursFractionalBoundaries(t *testing.T) {
+	friday := time.Date(2026, 12, 18, 17, 0, 0, 0, time.UTC)
+	monday := friday.AddDate(0, 0, 3).Add(-8 * time.Hour)
+	half := 500 * time.Millisecond
+	c := NewBusinessCalendar()
+
+	for _, test := range []struct {
+		start, end time.Time
+		want       time.Duration
+	}{
+		{friday.Add(half), friday.Add(time.Minute), 0},
+		{friday.Add(-half), friday.Add(half), half},
+		{friday.Add(half), monday.Add(time.Hour), time.Hour},
+	} {
+		if got := c.WorkHoursInRange(test.start, test.end); got != test.want {
+			t.Errorf("WorkHoursInRange(%v, %v) = %v, want %v", test.start, test.end, got, test.want)
+		}
+		if got := c.WorkHoursInRange(test.end, test.start); got != test.want {
+			t.Errorf("WorkHoursInRange(%v, %v) = %v, want %v", test.end, test.start, got, test.want)
+		}
+	}
+
+	c.WorkdayStartFunc = func(d time.Time) time.Time {
+		return time.Date(d.Year(), d.Month(), d.Day(), 9, 0, 0, int(half), d.Location())
+	}
+	if got := c.WorkHoursInRange(monday, monday.Add(time.Minute)); got != time.Minute-half {
+		t.Errorf("WorkHoursInRange before opening = %v, want %v", got, time.Minute-half)
+	}
+	if got, want := c.AddWorkHours(monday, time.Minute), monday.Add(time.Minute+half); !got.Equal(want) {
+		t.Errorf("AddWorkHours before opening = %v, want %v", got, want)
+	}
+}
+
+func TestWorkHoursAtZeroTime(t *testing.T) {
+	c := NewBusinessCalendar()
+	c.SetWorkHours(0, 24*time.Hour)
+	start := time.Time{}.Add(time.Hour)
+	end := start.Add(time.Hour)
+	if got := c.WorkHoursInRange(start, end); got != time.Hour {
+		t.Errorf("WorkHoursInRange = %v, want %v", got, time.Hour)
+	}
+	if got := c.AddWorkHours(start, time.Hour); !got.Equal(end) {
+		t.Errorf("AddWorkHours = %v, want %v", got, end)
+	}
+}
