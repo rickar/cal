@@ -18,11 +18,11 @@ var (
 	}
 
 	// NewYear represents New Year's Day on 1-Jan
-	NewYear = aa.NewYear.Clone(&cal.Holiday{Type: cal.ObservancePublic, Observed: weekendAlt})
+	NewYear = aa.NewYear.Clone(&cal.Holiday{Name: "元日", Type: cal.ObservancePublic, Observed: weekendAlt})
 
 	// ComingOfAgeDay represents Coming of Age Day on the 2nd Monday in January
 	ComingOfAgeDay = &cal.Holiday{
-		Name:    "Coming of Age Day",
+		Name:    "成人の日",
 		Type:    cal.ObservancePublic,
 		Month:   time.January,
 		Weekday: time.Monday,
@@ -32,7 +32,7 @@ var (
 
 	// NationalFoundationDay represents National Foundation Day on 11-February
 	NationalFoundationDay = &cal.Holiday{
-		Name:     "National Foundation Day",
+		Name:     "建国記念の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.February,
 		Day:      11,
@@ -42,7 +42,7 @@ var (
 
 	// TheEmperorsBirthday represents The Emperor's Birthday on 23-February
 	TheEmperorsBirthday = &cal.Holiday{
-		Name:     "The Emperor's Birthday",
+		Name:     "天皇誕生日",
 		Type:     cal.ObservancePublic,
 		Month:    time.February,
 		Day:      23,
@@ -66,7 +66,7 @@ var (
 
 	// VernalEquinoxDay represents Vernal Equinox Day on Around 20-March
 	VernalEquinoxDay = &cal.Holiday{
-		Name:     "Vernal Equinox Day",
+		Name:     "春分の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.March,
 		Observed: weekendAlt,
@@ -80,7 +80,7 @@ var (
 
 	// ShowaDay represents Showa Day on 29-April
 	ShowaDay = &cal.Holiday{
-		Name:     "Showa Day",
+		Name:     "昭和の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.April,
 		Day:      29,
@@ -90,7 +90,7 @@ var (
 
 	// ConstitutionMemorialDay represents Constitution Memorial Day on 3-May
 	ConstitutionMemorialDay = &cal.Holiday{
-		Name:  "Constitution Memorial Day",
+		Name:  "憲法記念日",
 		Type:  cal.ObservancePublic,
 		Month: time.May,
 		Day:   3,
@@ -102,7 +102,7 @@ var (
 
 	// GreeneryDay represents Greenery Day on 4-May
 	GreeneryDay = &cal.Holiday{
-		Name:  "Greenery Day",
+		Name:  "みどりの日",
 		Type:  cal.ObservancePublic,
 		Month: time.May,
 		Day:   4,
@@ -114,7 +114,7 @@ var (
 
 	// ChildrensDay represents Children's Day on 5-May
 	ChildrensDay = &cal.Holiday{
-		Name:     "Children's Day",
+		Name:     "こどもの日",
 		Type:     cal.ObservancePublic,
 		Month:    time.May,
 		Day:      5,
@@ -124,7 +124,7 @@ var (
 
 	// MarineDay represents Marine Day on the 3rd Monday in July
 	MarineDay = &cal.Holiday{
-		Name:    "Marine Day",
+		Name:    "海の日",
 		Type:    cal.ObservancePublic,
 		Month:   time.July,
 		Weekday: time.Monday,
@@ -145,7 +145,7 @@ var (
 
 	// MountainDay represents Mountain Day on 11-August
 	MountainDay = &cal.Holiday{
-		Name:     "Mountain Day",
+		Name:     "山の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.August,
 		Day:      11,
@@ -168,7 +168,7 @@ var (
 
 	// RespectForTheAgedDay represents Respect for the Aged Day on the 3rd Monday in September
 	RespectForTheAgedDay = &cal.Holiday{
-		Name:    "Respect for the Aged Day",
+		Name:    "敬老の日",
 		Type:    cal.ObservancePublic,
 		Month:   time.September,
 		Weekday: time.Monday,
@@ -178,7 +178,7 @@ var (
 
 	// AutumnalEquinoxDay represents Autumnal Equinox Day on Around 23-September
 	AutumnalEquinoxDay = &cal.Holiday{
-		Name:     "Autumnal Equinox Day",
+		Name:     "秋分の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.September,
 		Observed: weekendAlt,
@@ -192,7 +192,7 @@ var (
 
 	// SportsDay represents Sports Day on the 2nd Monday in October
 	SportsDay = &cal.Holiday{
-		Name:    "Sports Day",
+		Name:    "スポーツの日",
 		Type:    cal.ObservancePublic,
 		Month:   time.October,
 		Weekday: time.Monday,
@@ -214,7 +214,7 @@ var (
 
 	// CultureDay represents Culture Day on 3-November
 	CultureDay = &cal.Holiday{
-		Name:     "Culture Day",
+		Name:     "文化の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.November,
 		Day:      3,
@@ -224,7 +224,7 @@ var (
 
 	// LaborThanksgivingDay represents Labor Thanksgiving Day on 23-November
 	LaborThanksgivingDay = &cal.Holiday{
-		Name:     "Labor Thanksgiving Day",
+		Name:     "勤労感謝の日",
 		Type:     cal.ObservancePublic,
 		Month:    time.November,
 		Day:      23,
