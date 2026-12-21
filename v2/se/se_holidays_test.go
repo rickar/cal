@@ -100,6 +100,13 @@ func TestHolidays(t *testing.T) {
 		{Pingstdagen, 2022, d(2022, 6, 5), d(2022, 6, 5)},
 		{Pingstdagen, 2023, d(2023, 5, 28), d(2023, 5, 28)},
 
+		{AnnandagPingst, 2003, d(2003, 6, 9), d(2003, 6, 9)},
+		{AnnandagPingst, 2004, d(2004, 5, 31), d(2004, 5, 31)},
+		{AnnandagPingst, 2005, time.Time{}, time.Time{}},
+		{AnnandagPingst, 2023, time.Time{}, time.Time{}},
+
+		{Nationaldagen, 2004, time.Time{}, time.Time{}},
+		{Nationaldagen, 2005, d(2005, 6, 6), d(2005, 6, 6)},
 		{Nationaldagen, 2015, d(2015, 6, 6), d(2015, 6, 6)},
 		{Nationaldagen, 2016, d(2016, 6, 6), d(2016, 6, 6)},
 		{Nationaldagen, 2017, d(2017, 6, 6), d(2017, 6, 6)},
@@ -188,6 +195,32 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestCalendar(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(Holidays...)
+
+	tests := []struct {
+		date    time.Time
+		wantAct bool
+	}{
+		// National Day replaced Whit Monday as a public holiday in 2005
+		{d(2003, 6, 9), true},
+		{d(2004, 5, 31), true},
+		{d(2004, 6, 6), false},
+		{d(2005, 5, 16), false},
+		{d(2005, 6, 6), true},
+		{d(2025, 6, 9), false},
+		{d(2025, 6, 6), true},
+	}
+
+	for _, test := range tests {
+		gotAct, _, _ := c.IsHoliday(test.date)
+		if gotAct != test.wantAct {
+			t.Errorf("%s: got actual: %t, want: %t", test.date.Format("2006-01-02"), gotAct, test.wantAct)
 		}
 	}
 }
