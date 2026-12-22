@@ -35,13 +35,19 @@ var (
 	// Pingstdagen represents Pentecost Sunday on the 49th day after Easter
 	Pingstdagen = aa.Pentecost.Clone(&cal.Holiday{Name: "Pingstdagen", Type: cal.ObservancePublic})
 
-	// Nationaldagen represents National Day of Sweden on 6-Jun
+	// AnnandagPingst represents Whit Monday on the day after Pentecost, a
+	// public holiday until 2004
+	AnnandagPingst = aa.PentecostMonday.Clone(&cal.Holiday{Name: "Annandag pingst", Type: cal.ObservancePublic, EndYear: 2004})
+
+	// Nationaldagen represents National Day of Sweden on 6-Jun, a public
+	// holiday since 2005
 	Nationaldagen = &cal.Holiday{
-		Name:  "Sveriges nationaldag",
-		Type:  cal.ObservancePublic,
-		Month: time.June,
-		Day:   6,
-		Func:  cal.CalcDayOfMonth,
+		Name:      "Sveriges nationaldag",
+		Type:      cal.ObservancePublic,
+		StartYear: 2005,
+		Month:     time.June,
+		Day:       6,
+		Func:      cal.CalcDayOfMonth,
 	}
 
 	// Midsommarafton represents Midsummer's Eve on the day before Midsummer's Day
@@ -111,6 +117,7 @@ var (
 		ForstaMaj,
 		KristiHimmelsfardsdag,
 		Pingstdagen,
+		AnnandagPingst,
 		Nationaldagen,
 		Midsommarafton,
 		Midsommardagen,
