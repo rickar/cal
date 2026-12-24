@@ -74,6 +74,8 @@ func TestHolidays(t *testing.T) {
 		{IndependenceDay, 2021, d(2021, 9, 16), d(2021, 9, 16)},
 		{IndependenceDay, 2022, d(2022, 9, 16), d(2022, 9, 16)},
 
+		{RevolutionDay, 2005, d(2005, 11, 20), d(2005, 11, 21)},
+		{RevolutionDay, 2006, d(2006, 11, 20), d(2006, 11, 20)},
 		{RevolutionDay, 2015, d(2015, 11, 16), d(2015, 11, 16)},
 		{RevolutionDay, 2016, d(2016, 11, 21), d(2016, 11, 21)},
 		{RevolutionDay, 2017, d(2017, 11, 20), d(2017, 11, 20)},

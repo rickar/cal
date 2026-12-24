@@ -68,14 +68,17 @@ var (
 		Func:     cal.CalcDayOfMonth,
 	}
 
-	// RevolutionDay represents Revolution Day on the 3rd Monday in November
+	// RevolutionDay represents Revolution Day on 20-Nov, moved to the 3rd
+	// Monday in November from 2006
 	RevolutionDay = &cal.Holiday{
-		Name:    "Revolution Day",
-		Type:    cal.ObservancePublic,
-		Month:   time.November,
-		Offset:  3,
-		Weekday: time.Monday,
-		Func:    cal.CalcWeekdayOffset,
+		Name:     "Revolution Day",
+		Type:     cal.ObservancePublic,
+		Month:    time.November,
+		Day:      20,
+		Weekday:  time.Monday,
+		Offset:   3,
+		Observed: weekendAlt,
+		Func:     mondayFrom(2006),
 	}
 
 	// ChristmasDay represents Christmas Day on 25-Dec
