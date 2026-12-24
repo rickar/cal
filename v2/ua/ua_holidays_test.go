@@ -37,6 +37,8 @@ func TestHolidays(t *testing.T) {
 		{OrthodoxChristmas, 2020, d(2020, 1, 7), d(2020, 1, 7)},
 		{OrthodoxChristmas, 2021, d(2021, 1, 7), d(2021, 1, 7)},
 		{OrthodoxChristmas, 2022, d(2022, 1, 7), d(2022, 1, 7)},
+		{OrthodoxChristmas, 2023, d(2023, 1, 7), d(2023, 1, 9)},
+		{OrthodoxChristmas, 2024, time.Time{}, time.Time{}},
 
 		{WomensDay, 2015, d(2015, 3, 8), d(2015, 3, 9)},
 		{WomensDay, 2016, d(2016, 3, 8), d(2016, 3, 8)},
@@ -82,6 +84,13 @@ func TestHolidays(t *testing.T) {
 		{VictoryDay, 2020, d(2020, 5, 9), d(2020, 5, 11)},
 		{VictoryDay, 2021, d(2021, 5, 9), d(2021, 5, 10)},
 		{VictoryDay, 2022, d(2022, 5, 9), d(2022, 5, 9)},
+		{VictoryDay, 2023, d(2023, 5, 9), d(2023, 5, 9)},
+		{VictoryDay, 2024, time.Time{}, time.Time{}},
+
+		{RemembranceAndVictoryDay, 2023, time.Time{}, time.Time{}},
+		{RemembranceAndVictoryDay, 2024, d(2024, 5, 8), d(2024, 5, 8)},
+		{RemembranceAndVictoryDay, 2025, d(2025, 5, 8), d(2025, 5, 8)},
+		{RemembranceAndVictoryDay, 2027, d(2027, 5, 8), d(2027, 5, 10)},
 
 		{OrthodoxPentecostMonday, 2015, d(2015, 5, 31), d(2015, 5, 31)},
 		{OrthodoxPentecostMonday, 2016, d(2016, 6, 19), d(2016, 6, 19)},
@@ -101,6 +110,12 @@ func TestHolidays(t *testing.T) {
 		{ConstitutionDay, 2021, d(2021, 6, 28), d(2021, 6, 28)},
 		{ConstitutionDay, 2022, d(2022, 6, 28), d(2022, 6, 28)},
 
+		{StatehoodDay, 2021, time.Time{}, time.Time{}},
+		{StatehoodDay, 2022, d(2022, 7, 28), d(2022, 7, 28)},
+		{StatehoodDay, 2023, d(2023, 7, 28), d(2023, 7, 28)},
+		{StatehoodDay, 2024, d(2024, 7, 15), d(2024, 7, 15)},
+		{StatehoodDay, 2028, d(2028, 7, 15), d(2028, 7, 17)},
+
 		{IndependenceDay, 2015, d(2015, 8, 24), d(2015, 8, 24)},
 		{IndependenceDay, 2016, d(2016, 8, 24), d(2016, 8, 24)},
 		{IndependenceDay, 2017, d(2017, 8, 24), d(2017, 8, 24)},
@@ -118,6 +133,8 @@ func TestHolidays(t *testing.T) {
 		{DefenderOfUkraineDay, 2020, d(2020, 10, 14), d(2020, 10, 14)},
 		{DefenderOfUkraineDay, 2021, d(2021, 10, 14), d(2021, 10, 14)},
 		{DefenderOfUkraineDay, 2022, d(2022, 10, 14), d(2022, 10, 14)},
+		{DefenderOfUkraineDay, 2023, d(2023, 10, 1), d(2023, 10, 2)},
+		{DefenderOfUkraineDay, 2024, d(2024, 10, 1), d(2024, 10, 1)},
 
 		{CatholicChristmas, 2015, d(2015, 12, 25), d(2015, 12, 25)},
 		{CatholicChristmas, 2016, d(2016, 12, 25), d(2016, 12, 25)},

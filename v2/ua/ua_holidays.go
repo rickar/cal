@@ -22,10 +22,11 @@ var (
 	// NewYear represents New Year's Day on 1-Jan
 	NewYear = aa.NewYear.Clone(&cal.Holiday{Name: "Новий Рік", Type: cal.ObservancePublic, Observed: weekendAlt})
 
-	// OrthodoxChristmas represents Orthodox Christmas on 7-Jan
+	// OrthodoxChristmas represents Orthodox Christmas on 7-Jan (until 2023)
 	OrthodoxChristmas = &cal.Holiday{
 		Name:     "Різдво",
 		Type:     cal.ObservancePublic,
+		EndYear:  2023,
 		Month:    time.January,
 		Day:      7,
 		Observed: weekendAlt,
@@ -65,14 +66,26 @@ var (
 		Func:     cal.CalcDayOfMonth,
 	}
 
-	// VictoryDay represents Victory Day on 9-May
+	// VictoryDay represents Victory Day on 9-May (until 2023)
 	VictoryDay = &cal.Holiday{
 		Name:     "День перемоги над нацизмом у Другій світовій війні",
 		Type:     cal.ObservancePublic,
+		EndYear:  2023,
 		Month:    time.May,
 		Day:      9,
 		Observed: weekendAlt,
 		Func:     cal.CalcDayOfMonth,
+	}
+
+	// RemembranceAndVictoryDay represents the Day of Remembrance and Victory on 8-May (since 2024)
+	RemembranceAndVictoryDay = &cal.Holiday{
+		Name:      "День пам’яті та перемоги над нацизмом у Другій світовій війні 1939–1945 років",
+		Type:      cal.ObservancePublic,
+		StartYear: 2024,
+		Month:     time.May,
+		Day:       8,
+		Observed:  weekendAlt,
+		Func:      cal.CalcDayOfMonth,
 	}
 
 	// OrthodoxPentecostMonday represents the day after Orthodox Pentecost, 49 days after Easter
@@ -94,6 +107,24 @@ var (
 		Func:     cal.CalcDayOfMonth,
 	}
 
+	// StatehoodDay represents the Day of Ukrainian Statehood on 15-Jul (28-Jul in 2022 and 2023)
+	StatehoodDay = &cal.Holiday{
+		Name:      "День Української Державності",
+		Type:      cal.ObservancePublic,
+		StartYear: 2022,
+		Month:     time.July,
+		Day:       15,
+		Observed:  weekendAlt,
+		Func: func(h *cal.Holiday, year int) time.Time {
+			if year < 2024 {
+				holiday := *h
+				holiday.Day = 28
+				return cal.CalcDayOfMonth(&holiday, year)
+			}
+			return cal.CalcDayOfMonth(h, year)
+		},
+	}
+
 	// IndependenceDay represents Independence Day on 24-Aug
 	IndependenceDay = &cal.Holiday{
 		Name:     "День Незалежності",
@@ -104,15 +135,22 @@ var (
 		Func:     cal.CalcDayOfMonth,
 	}
 
-	// DefenderOfUkraineDay represents Defender of Ukraine Day on 14-Oct
+	// DefenderOfUkraineDay represents Defender of Ukraine Day on 1-Oct (14-Oct until 2022)
 	DefenderOfUkraineDay = &cal.Holiday{
 		Name:      "День захисника України",
 		Type:      cal.ObservancePublic,
 		StartYear: 2015,
 		Month:     time.October,
-		Day:       14,
+		Day:       1,
 		Observed:  weekendAlt,
-		Func:      cal.CalcDayOfMonth,
+		Func: func(h *cal.Holiday, year int) time.Time {
+			if year < 2023 {
+				holiday := *h
+				holiday.Day = 14
+				return cal.CalcDayOfMonth(&holiday, year)
+			}
+			return cal.CalcDayOfMonth(h, year)
+		},
 	}
 
 	// CatholicChristmas represents Christmas Day on 25-Dec
@@ -127,8 +165,10 @@ var (
 		LabourDay,
 		LabourDay2,
 		VictoryDay,
+		RemembranceAndVictoryDay,
 		OrthodoxPentecostMonday,
 		ConstitutionDay,
+		StatehoodDay,
 		IndependenceDay,
 		DefenderOfUkraineDay,
 		CatholicChristmas,
