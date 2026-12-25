@@ -65,7 +65,7 @@ var (
 	EasternsDay = &cal.Holiday{
 		Name:   "Viernes Santo",
 		Type:   cal.ObservancePublic,
-		Offset: -3,
+		Offset: -2,
 		Func:   cal.CalcEasterOffset,
 	}
 
