@@ -133,6 +133,13 @@ func TestIsHolidayCrossYearBoundaries(t *testing.T) {
 		Func: CalcDayOfMonth,
 	}
 
+	firstNewYear := *newYear
+	firstNewYear.StartYear = 2022
+	lastLateDec := *lateDec
+	lastLateDec.EndYear = 2014
+	exceptNewYear := *newYear
+	exceptNewYear.Except = []int{2021}
+
 	cachedCalendar := &Calendar{
 		Holidays:  []*Holiday{hol, newYear, lateDec},
 		Cacheable: true,
@@ -154,6 +161,10 @@ func TestIsHolidayCrossYearBoundaries(t *testing.T) {
 
 		{&Calendar{Holidays: []*Holiday{lateDec}}, time.Date(2014, 12, 28, 12, 30, 0, 0, time.UTC), true, false, lateDec},
 		{&Calendar{Holidays: []*Holiday{lateDec}}, time.Date(2015, 1, 2, 12, 30, 0, 0, time.UTC), false, true, lateDec},
+
+		{&Calendar{Holidays: []*Holiday{&firstNewYear}}, time.Date(2021, 12, 31, 12, 30, 0, 0, time.UTC), false, true, &firstNewYear},
+		{&Calendar{Holidays: []*Holiday{&lastLateDec}}, time.Date(2015, 1, 2, 12, 30, 0, 0, time.UTC), false, true, &lastLateDec},
+		{&Calendar{Holidays: []*Holiday{&exceptNewYear}}, time.Date(2021, 12, 31, 12, 30, 0, 0, time.UTC), false, true, &exceptNewYear},
 
 		{cachedCalendar, time.Date(2022, 1, 1, 12, 30, 0, 0, time.UTC), true, false, newYear},
 		{cachedCalendar, time.Date(2022, 1, 1, 12, 30, 0, 0, time.UTC), true, false, newYear},
