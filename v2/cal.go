@@ -107,6 +107,20 @@ func (c *Calendar) IsHoliday(date time.Time) (actual, observed bool, h *Holiday)
 			obsYear, obsMonth, obsDay := obs.Date()
 			obsMatch = obsYear == year && obsMonth == month && obsDay == day
 		}
+		// A holiday can be observed in an adjacent year even when the
+		// holiday itself does not occur in the requested year.
+		if !actMatch && !obsMatch && len(hol.Observed) > 0 {
+			if act.IsZero() || act.Month() == time.January {
+				_, obs = hol.Calc(year + 1)
+				obsYear, obsMonth, obsDay := obs.Date()
+				obsMatch = !obs.IsZero() && obsYear == year && obsMonth == month && obsDay == day
+			}
+			if !obsMatch && (act.IsZero() || act.Month() == time.December) {
+				_, obs = hol.Calc(year - 1)
+				obsYear, obsMonth, obsDay := obs.Date()
+				obsMatch = !obs.IsZero() && obsYear == year && obsMonth == month && obsDay == day
+			}
+		}
 		if actMatch || obsMatch {
 			if c.Cacheable {
 				c.isHolCacheMutex.Lock()
@@ -116,50 +130,6 @@ func (c *Calendar) IsHoliday(date time.Time) (actual, observed bool, h *Holiday)
 				c.isHolCacheMutex.Unlock()
 			}
 			return actMatch, obsMatch, hol
-		}
-
-		// handle holidays that wrap around to the next or previous year
-		// e.g., New Year's Day on Saturday 1 Jan observed on Friday 31 Dec
-		if hol.Observed != nil {
-			actMonth := time.Month(0)
-			if !act.IsZero() {
-				actMonth = act.Month()
-			}
-			if actMonth == time.January {
-				_, obs = hol.Calc(year + 1)
-				obsMatch := !obs.IsZero()
-				if obsMatch {
-					obsYear, obsMonth, obsDay := obs.Date()
-					obsMatch = obsYear == year && obsMonth == month && obsDay == day
-				}
-				if obsMatch {
-					if c.Cacheable {
-						c.isHolCacheMutex.Lock()
-						c.evict()
-						c.isHolCache[holCacheKey{year: year, month: month, day: day}] =
-							&holCacheEntry{act: false, obs: obsMatch, hol: hol}
-						c.isHolCacheMutex.Unlock()
-					}
-					return false, obsMatch, hol
-				}
-			} else if actMonth == time.December {
-				_, obs = hol.Calc(year - 1)
-				obsMatch := !obs.IsZero()
-				if obsMatch {
-					obsYear, obsMonth, obsDay := obs.Date()
-					obsMatch = obsYear == year && obsMonth == month && obsDay == day
-				}
-				if obsMatch {
-					if c.Cacheable {
-						c.isHolCacheMutex.Lock()
-						c.evict()
-						c.isHolCache[holCacheKey{year: year, month: month, day: day}] =
-							&holCacheEntry{act: false, obs: obsMatch, hol: hol}
-						c.isHolCacheMutex.Unlock()
-					}
-					return false, obsMatch, hol
-				}
-			}
 		}
 	}
 
