@@ -204,7 +204,7 @@ func countDays(start, end time.Time, match func(time.Time) bool) int {
 		start, end = end, start
 	}
 	year, month, day := start.Date()
-	endYear, endMonth, endDay := end.Date()
+	endYear, endMonth, endDay := end.In(start.Location()).Date()
 	last := time.Date(endYear, endMonth, endDay, 0, 0, 0, 0, time.UTC)
 	result := 0
 	for i := time.Date(year, month, day, 0, 0, 0, 0, time.UTC); !i.After(last); i = i.AddDate(0, 0, 1) {
