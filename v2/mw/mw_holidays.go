@@ -18,6 +18,12 @@ var (
 		{Day: time.Saturday, Offset: 2},
 		{Day: time.Sunday, Offset: 1},
 	}
+	// Christmas Day and Boxing Day are adjacent, so a substitute day must
+	// skip past the other one
+	christmasAlt = []cal.AltDay{
+		{Day: time.Saturday, Offset: 2},
+		{Day: time.Sunday, Offset: 2},
+	}
 
 	// NewYear represents New Year's Day on 1-Jan
 	NewYear = aa.NewYear.Clone(&cal.Holiday{Name: "New Year's Day", Type: cal.ObservancePublic, Observed: weekendAlt, Func: cal.CalcDayOfMonth})
@@ -94,12 +100,12 @@ var (
 		Type:     cal.ObservancePublic,
 		Month:    time.December,
 		Day:      26,
-		Observed: weekendAlt,
+		Observed: christmasAlt,
 		Func:     cal.CalcDayOfMonth,
 	}
 
 	// ChristmasDay represents Christmas Day on the 25-Dec
-	ChristmasDay = aa.ChristmasDay.Clone(&cal.Holiday{Name: "Christmas Day", Type: cal.ObservancePublic, Observed: weekendAlt})
+	ChristmasDay = aa.ChristmasDay.Clone(&cal.Holiday{Name: "Christmas Day", Type: cal.ObservancePublic, Observed: christmasAlt})
 
 	// Holidays provides a list of the standard national holidays
 	Holidays = []*cal.Holiday{
