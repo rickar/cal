@@ -73,6 +73,9 @@ func TestHolidays(t *testing.T) {
 		{Liberation, 2020, d(2020, 5, 8), d(2020, 5, 8)},
 		{Liberation, 2021, d(2021, 5, 8), d(2021, 5, 8)},
 		{Liberation, 2022, d(2022, 5, 8), d(2022, 5, 8)},
+		{Liberation, 2025, d(2025, 5, 8), d(2025, 5, 8)},
+		{Liberation, 2026, time.Time{}, time.Time{}},
+		{Liberation, 2027, d(2027, 5, 8), d(2027, 5, 8)},
 
 		{SaintsCyril, 2015, d(2015, 7, 5), d(2015, 7, 5)},
 		{SaintsCyril, 2016, d(2016, 7, 5), d(2016, 7, 5)},
@@ -100,6 +103,9 @@ func TestHolidays(t *testing.T) {
 		{Constitution, 2020, d(2020, 9, 1), d(2020, 9, 1)},
 		{Constitution, 2021, d(2021, 9, 1), d(2021, 9, 1)},
 		{Constitution, 2022, d(2022, 9, 1), d(2022, 9, 1)},
+		{Constitution, 2023, d(2023, 9, 1), d(2023, 9, 1)},
+		{Constitution, 2024, time.Time{}, time.Time{}},
+		{Constitution, 2025, time.Time{}, time.Time{}},
 
 		{LadyOfSorrows, 2015, d(2015, 9, 15), d(2015, 9, 15)},
 		{LadyOfSorrows, 2016, d(2016, 9, 15), d(2016, 9, 15)},
@@ -109,6 +115,9 @@ func TestHolidays(t *testing.T) {
 		{LadyOfSorrows, 2020, d(2020, 9, 15), d(2020, 9, 15)},
 		{LadyOfSorrows, 2021, d(2021, 9, 15), d(2021, 9, 15)},
 		{LadyOfSorrows, 2022, d(2022, 9, 15), d(2022, 9, 15)},
+		{LadyOfSorrows, 2025, d(2025, 9, 15), d(2025, 9, 15)},
+		{LadyOfSorrows, 2026, time.Time{}, time.Time{}},
+		{LadyOfSorrows, 2027, d(2027, 9, 15), d(2027, 9, 15)},
 
 		{AllSaints, 2015, d(2015, 11, 1), d(2015, 11, 1)},
 		{AllSaints, 2016, d(2016, 11, 1), d(2016, 11, 1)},
@@ -127,6 +136,10 @@ func TestHolidays(t *testing.T) {
 		{Freedom, 2020, d(2020, 11, 17), d(2020, 11, 17)},
 		{Freedom, 2021, d(2021, 11, 17), d(2021, 11, 17)},
 		{Freedom, 2022, d(2022, 11, 17), d(2022, 11, 17)},
+		{Freedom, 2024, d(2024, 11, 17), d(2024, 11, 17)},
+		{Freedom, 2025, time.Time{}, time.Time{}},
+		{Freedom, 2026, time.Time{}, time.Time{}},
+		{Freedom, 2027, time.Time{}, time.Time{}},
 
 		{ChristmasEve, 2015, d(2015, 12, 24), d(2015, 12, 24)},
 		{ChristmasEve, 2016, d(2016, 12, 24), d(2016, 12, 24)},

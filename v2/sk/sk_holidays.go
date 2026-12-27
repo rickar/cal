@@ -28,12 +28,14 @@ var (
 	LabourDay = aa.WorkersDay.Clone(&cal.Holiday{Name: "Sviatok práce", Type: cal.ObservancePublic})
 
 	// Liberation represents Liberation Day on 8-May
+	// It remained a holiday but was not a day off in 2026 (Act 261/2025)
 	Liberation = &cal.Holiday{
-		Name:  "Deň víťazstva nad fašizmom",
-		Type:  cal.ObservancePublic,
-		Month: time.May,
-		Day:   8,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Deň víťazstva nad fašizmom",
+		Type:   cal.ObservancePublic,
+		Month:  time.May,
+		Day:    8,
+		Func:   cal.CalcDayOfMonth,
+		Except: []int{2026},
 	}
 
 	// SaintsCyril represents St. Cyril and Methodius Day on 5-Jul
@@ -55,34 +57,39 @@ var (
 	}
 
 	// Constitution represents Constitution Day on 1-Sep
+	// It is still a state holiday but no longer a day off since 2024 (Act 530/2023)
 	Constitution = &cal.Holiday{
 		Name:    "Deň Ústavy Slovenskej republiky",
 		Type:    cal.ObservancePublic,
 		Month:   time.September,
 		Day:     1,
 		Func:    cal.CalcDayOfMonth,
-		EndYear: 2024,
+		EndYear: 2023,
 	}
 
 	// LadyOfSorrows represents Day of Our Lady of the Seven Sorrows on 15-Sep
+	// It remained a holiday but was not a day off in 2026 (Act 261/2025)
 	LadyOfSorrows = &cal.Holiday{
-		Name:  "Sviatok Panny Márie Sedembolestnej, patrónky Slovenska",
-		Type:  cal.ObservancePublic,
-		Month: time.September,
-		Day:   15,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Sviatok Panny Márie Sedembolestnej, patrónky Slovenska",
+		Type:   cal.ObservancePublic,
+		Month:  time.September,
+		Day:    15,
+		Func:   cal.CalcDayOfMonth,
+		Except: []int{2026},
 	}
 
 	// AllSaints represents All Saints' Day on 1-Nov
 	AllSaints = aa.AllSaintsDay.Clone(&cal.Holiday{Name: "Sviatok všetkých svätých", Type: cal.ObservancePublic})
 
 	// Freedom represents Struggle for Freedom and Democracy Day on 17-Nov
+	// It is still a state holiday but no longer a day off since 2025 (Act 261/2025)
 	Freedom = &cal.Holiday{
-		Name:  "Deň boja za slobodu a demokraciu",
-		Type:  cal.ObservancePublic,
-		Month: time.November,
-		Day:   17,
-		Func:  cal.CalcDayOfMonth,
+		Name:    "Deň boja za slobodu a demokraciu",
+		Type:    cal.ObservancePublic,
+		Month:   time.November,
+		Day:     17,
+		Func:    cal.CalcDayOfMonth,
+		EndYear: 2024,
 	}
 
 	// ChristmasEve represents Christmas Eve on 24-Dec
