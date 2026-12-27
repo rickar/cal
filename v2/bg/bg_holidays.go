@@ -117,7 +117,11 @@ var (
 		Month:    time.December,
 		Day:      24,
 		Func:     cal.CalcDayOfMonth,
-		Observed: weekendAlt,
+		// on a Sunday, the 25th and 26th are holidays already
+		Observed: []cal.AltDay{
+			{Day: time.Saturday, Offset: 2},
+			{Day: time.Sunday, Offset: 3},
+		},
 	}
 
 	// ChristmasDay represents Christmas Day on 25-Dec
@@ -130,8 +134,7 @@ var (
 	ChristmasDay2 = aa.ChristmasDay2.Clone(&cal.Holiday{Name: "Коледа 2", Type: cal.ObservancePublic, Observed: []cal.AltDay{
 		{Day: time.Saturday, Offset: 2},
 		{Day: time.Sunday, Offset: 2},
-		{Day: time.Monday, Offset: 2},
-		{Day: time.Tuesday, Offset: 1}}})
+		{Day: time.Monday, Offset: 2}}})
 
 	// Holidays provides a list of the standard national holidays
 	Holidays = []*cal.Holiday{

@@ -89,7 +89,7 @@ func TestHolidays(t *testing.T) {
 		{ChristmasEve, 2020, d(2020, 12, 24), d(2020, 12, 24)},
 		{ChristmasEve, 2021, d(2021, 12, 24), d(2021, 12, 24)},
 		{ChristmasEve, 2022, d(2022, 12, 24), d(2022, 12, 26)},
-		{ChristmasEve, 2023, d(2023, 12, 24), d(2023, 12, 25)},
+		{ChristmasEve, 2023, d(2023, 12, 24), d(2023, 12, 27)},
 
 		{ChristmasDay, 2018, d(2018, 12, 25), d(2018, 12, 25)},
 		{ChristmasDay, 2019, d(2019, 12, 25), d(2019, 12, 25)},
@@ -103,7 +103,7 @@ func TestHolidays(t *testing.T) {
 		{ChristmasDay2, 2020, d(2020, 12, 26), d(2020, 12, 28)},
 		{ChristmasDay2, 2021, d(2021, 12, 26), d(2021, 12, 28)},
 		{ChristmasDay2, 2022, d(2022, 12, 26), d(2022, 12, 28)},
-		{ChristmasDay2, 2023, d(2023, 12, 26), d(2023, 12, 27)},
+		{ChristmasDay2, 2023, d(2023, 12, 26), d(2023, 12, 26)},
 	}
 
 	for _, test := range tests {
