@@ -320,6 +320,22 @@ func TestWorkdaysInRange(t *testing.T) {
 	}
 }
 
+func TestWorkdaysInRangeAcrossTimeZones(t *testing.T) {
+	c := NewBusinessCalendar()
+	plus2 := time.FixedZone("UTC+2", 2*60*60)
+	minus5 := time.FixedZone("UTC-5", -5*60*60)
+	// Same day in UTC+2 (2026-01-06 01:00+02 == 2026-01-05 18:00-05),
+	// and end is strictly after start as an instant.
+	start := time.Date(2026, time.January, 6, 1, 0, 0, 0, plus2)
+	end := time.Date(2026, time.January, 5, 19, 0, 0, 0, minus5)
+	if got := c.WorkdaysInRange(start, end); got != 1 {
+		t.Errorf("WorkdaysInRange cross-tz: got %d, want 1", got)
+	}
+	if got := c.WorkdaysInRange(end, start); got != -1 {
+		t.Errorf("WorkdaysInRange reverse cross-tz: got %d, want -1", got)
+	}
+}
+
 func TestHolidaysInRange(t *testing.T) {
 	c := NewBusinessCalendar()
 	hol := &Holiday{
