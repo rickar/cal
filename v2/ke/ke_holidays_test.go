@@ -61,7 +61,7 @@ func TestHolidays(t *testing.T) {
 		{JamhuriDay, 2024, d(2024, 12, 12), d(2024, 12, 12)},
 		{JamhuriDay, 2025, d(2025, 12, 12), d(2025, 12, 12)},
 
-		{ChristmasDay, 2022, d(2022, 12, 25), d(2022, 12, 26)},
+		{ChristmasDay, 2022, d(2022, 12, 25), d(2022, 12, 27)},
 		{ChristmasDay, 2023, d(2023, 12, 25), d(2023, 12, 25)},
 		{ChristmasDay, 2024, d(2024, 12, 25), d(2024, 12, 25)},
 		{ChristmasDay, 2025, d(2025, 12, 25), d(2025, 12, 25)},

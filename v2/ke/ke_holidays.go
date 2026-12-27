@@ -93,9 +93,10 @@ var (
 
 	// ChristmasDay represents Christmas Day on 25-Dec
 	ChristmasDay = aa.ChristmasDay.Clone(&cal.Holiday{
-		Name:     "Christmas Day",
-		Type:     cal.ObservancePublic,
-		Observed: weekendAlt,
+		Name: "Christmas Day",
+		Type: cal.ObservancePublic,
+		// on a Sunday, Boxing Day takes the Monday
+		Observed: []cal.AltDay{{Day: time.Sunday, Offset: 2}},
 	})
 
 	// BoxingDay represents Boxing Day on 26-Dec
