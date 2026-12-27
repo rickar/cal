@@ -29,11 +29,12 @@ var (
 
 	// Liberation represents Liberation Day on 8-May
 	Liberation = &cal.Holiday{
-		Name:  "Deň víťazstva nad fašizmom",
-		Type:  cal.ObservancePublic,
-		Month: time.May,
-		Day:   8,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Deň víťazstva nad fašizmom",
+		Type:   cal.ObservancePublic,
+		Month:  time.May,
+		Day:    8,
+		Func:   cal.CalcDayOfMonth,
+		Except: []int{2026},
 	}
 
 	// SaintsCyril represents St. Cyril and Methodius Day on 5-Jul
@@ -66,11 +67,12 @@ var (
 
 	// LadyOfSorrows represents Day of Our Lady of the Seven Sorrows on 15-Sep
 	LadyOfSorrows = &cal.Holiday{
-		Name:  "Sviatok Panny Márie Sedembolestnej, patrónky Slovenska",
-		Type:  cal.ObservancePublic,
-		Month: time.September,
-		Day:   15,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Sviatok Panny Márie Sedembolestnej, patrónky Slovenska",
+		Type:   cal.ObservancePublic,
+		Month:  time.September,
+		Day:    15,
+		Func:   cal.CalcDayOfMonth,
+		Except: []int{2026},
 	}
 
 	// AllSaints represents All Saints' Day on 1-Nov
@@ -78,11 +80,12 @@ var (
 
 	// Freedom represents Struggle for Freedom and Democracy Day on 17-Nov
 	Freedom = &cal.Holiday{
-		Name:  "Deň boja za slobodu a demokraciu",
-		Type:  cal.ObservancePublic,
-		Month: time.November,
-		Day:   17,
-		Func:  cal.CalcDayOfMonth,
+		Name:    "Deň boja za slobodu a demokraciu",
+		Type:    cal.ObservancePublic,
+		Month:   time.November,
+		Day:     17,
+		Func:    cal.CalcDayOfMonth,
+		EndYear: 2024,
 	}
 
 	// ChristmasEve represents Christmas Eve on 24-Dec
