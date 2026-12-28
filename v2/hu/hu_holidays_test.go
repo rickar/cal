@@ -28,6 +28,8 @@ func TestHolidays(t *testing.T) {
 		{NemzetiUnnepMarcius, 2025, d(2025, 3, 15), d(2025, 3, 15)},
 		{NemzetiUnnepMarcius, 2026, d(2026, 3, 15), d(2026, 3, 15)},
 
+		{Nagypentek, 2016, time.Time{}, time.Time{}},
+		{Nagypentek, 2017, d(2017, 4, 14), d(2017, 4, 14)},
 		{Nagypentek, 2024, d(2024, 3, 29), d(2024, 3, 29)},
 		{Nagypentek, 2025, d(2025, 4, 18), d(2025, 4, 18)},
 		{Nagypentek, 2026, d(2026, 4, 3), d(2026, 4, 3)},

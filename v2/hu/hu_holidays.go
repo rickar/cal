@@ -24,7 +24,7 @@ var (
 	}
 
 	// Nagypentek represents Good Friday (movable, Friday before Easter Sunday)
-	Nagypentek = aa.GoodFriday.Clone(&cal.Holiday{Name: "Nagypéntek", Type: cal.ObservancePublic})
+	Nagypentek = aa.GoodFriday.Clone(&cal.Holiday{Name: "Nagypéntek", Type: cal.ObservancePublic, StartYear: 2017})
 
 	// HusvetHetfo represents Easter Monday (movable, Monday after Easter Sunday)
 	HusvetHetfo = aa.EasterMonday.Clone(&cal.Holiday{Name: "Húsvéthétfő", Type: cal.ObservancePublic})
