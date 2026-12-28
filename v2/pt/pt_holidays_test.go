@@ -53,11 +53,32 @@ func TestHolidays(t *testing.T) {
 		{DiaDaLiberdade, 2018, d(2018, 4, 25), d(2018, 4, 25)},
 		{DiaDaLiberdade, 2019, d(2019, 4, 25), d(2019, 4, 25)},
 
-		{CorpoDeDeus, 2015, d(2015, 6, 4), d(2015, 6, 4)},
+		{CorpoDeDeus, 2012, d(2012, 6, 7), d(2012, 6, 7)},
+		{CorpoDeDeus, 2013, time.Time{}, time.Time{}},
+		{CorpoDeDeus, 2014, time.Time{}, time.Time{}},
+		{CorpoDeDeus, 2015, time.Time{}, time.Time{}},
 		{CorpoDeDeus, 2016, d(2016, 5, 26), d(2016, 5, 26)},
 		{CorpoDeDeus, 2017, d(2017, 6, 15), d(2017, 6, 15)},
 		{CorpoDeDeus, 2018, d(2018, 5, 31), d(2018, 5, 31)},
 		{CorpoDeDeus, 2019, d(2019, 6, 20), d(2019, 6, 20)},
+
+		{ImplantacaoDaRepublica, 2012, d(2012, 10, 5), d(2012, 10, 5)},
+		{ImplantacaoDaRepublica, 2013, time.Time{}, time.Time{}},
+		{ImplantacaoDaRepublica, 2014, time.Time{}, time.Time{}},
+		{ImplantacaoDaRepublica, 2015, time.Time{}, time.Time{}},
+		{ImplantacaoDaRepublica, 2016, d(2016, 10, 5), d(2016, 10, 5)},
+
+		{TodosOsSantos, 2012, d(2012, 11, 1), d(2012, 11, 1)},
+		{TodosOsSantos, 2013, time.Time{}, time.Time{}},
+		{TodosOsSantos, 2014, time.Time{}, time.Time{}},
+		{TodosOsSantos, 2015, time.Time{}, time.Time{}},
+		{TodosOsSantos, 2016, d(2016, 11, 1), d(2016, 11, 1)},
+
+		{RestauracaoDaIndependencia, 2012, d(2012, 12, 1), d(2012, 12, 1)},
+		{RestauracaoDaIndependencia, 2013, time.Time{}, time.Time{}},
+		{RestauracaoDaIndependencia, 2014, time.Time{}, time.Time{}},
+		{RestauracaoDaIndependencia, 2015, time.Time{}, time.Time{}},
+		{RestauracaoDaIndependencia, 2016, d(2016, 12, 1), d(2016, 12, 1)},
 
 		{Natal, 2015, d(2015, 12, 25), d(2015, 12, 25)},
 		{Natal, 2016, d(2016, 12, 25), d(2016, 12, 25)},

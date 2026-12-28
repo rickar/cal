@@ -10,6 +10,11 @@ import (
 	"github.com/rickar/cal/v2/aa"
 )
 
+// suspendedYears are the years in which Law 23/2012 suspended Corpus Christi,
+// Republic Day, All Saints' Day and Restoration of Independence Day. Law 8/2016
+// restored them.
+var suspendedYears = []int{2013, 2014, 2015}
+
 var (
 	// AnoNovo represents New Year's Day on 1-Jan
 	AnoNovo = aa.NewYear.Clone(&cal.Holiday{Name: "Ano Novo", Type: cal.ObservancePublic})
@@ -38,6 +43,7 @@ var (
 		Type:   cal.ObservancePublic,
 		Func:   cal.CalcEasterOffset,
 		Offset: 60,
+		Except: suspendedYears,
 	}
 
 	// DiaDePortugal represents Portugal Day on 10-Jun
@@ -54,23 +60,25 @@ var (
 
 	// ImplantacaoDaRepublica represents Republic Day on 5-Oct
 	ImplantacaoDaRepublica = &cal.Holiday{
-		Name:  "Implantação da República",
-		Type:  cal.ObservancePublic,
-		Month: time.October,
-		Day:   5,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Implantação da República",
+		Type:   cal.ObservancePublic,
+		Month:  time.October,
+		Day:    5,
+		Func:   cal.CalcDayOfMonth,
+		Except: suspendedYears,
 	}
 
 	// TodosOsSantos represents All Saints' Day on 1-Nov
-	TodosOsSantos = aa.AllSaintsDay.Clone(&cal.Holiday{Name: "Dia de Todos os Santos", Type: cal.ObservancePublic})
+	TodosOsSantos = aa.AllSaintsDay.Clone(&cal.Holiday{Name: "Dia de Todos os Santos", Type: cal.ObservancePublic, Except: suspendedYears})
 
 	// RestauracaoDaIndependencia represents Restoration of Independence Day on 1-Dec
 	RestauracaoDaIndependencia = &cal.Holiday{
-		Name:  "Restauração da Independência",
-		Type:  cal.ObservancePublic,
-		Month: time.December,
-		Day:   1,
-		Func:  cal.CalcDayOfMonth,
+		Name:   "Restauração da Independência",
+		Type:   cal.ObservancePublic,
+		Month:  time.December,
+		Day:    1,
+		Func:   cal.CalcDayOfMonth,
+		Except: suspendedYears,
 	}
 
 	// ImaculadaConceicao represents Immaculate Conception on 8-Dec
