@@ -40,6 +40,36 @@ func TestSetWorkday(t *testing.T) {
 	}
 }
 
+func TestWorkdays(t *testing.T) {
+	c := NewBusinessCalendar()
+	days := c.Workdays()
+	want := [7]bool{false, true, true, true, true, true, false}
+	if days != want {
+		t.Errorf("Workdays() = %v, want %v", days, want)
+	}
+	days[time.Sunday] = true
+	if c.Workdays()[time.Sunday] {
+		t.Error("changing the returned array changed the calendar")
+	}
+
+	c.SetWorkday(time.Sunday, true)
+	c.WorkdayFunc = func(date time.Time) bool {
+		return c.Workdays()[date.Weekday()] && date.Day() <= 15
+	}
+	c.AddHoliday(&Holiday{Month: time.July, Day: 4, Func: CalcDayOfMonth})
+
+	// All three dates are Sundays.
+	if c.IsWorkday(d(2021, 7, 4)) {
+		t.Error("the holiday should override the workday")
+	}
+	if !c.IsWorkday(d(2021, 7, 11)) {
+		t.Error("the hook should see Sunday as a workday")
+	}
+	if c.IsWorkday(d(2021, 7, 18)) {
+		t.Error("the hook should exclude the second half of the month")
+	}
+}
+
 func TestSetWorkHours(t *testing.T) {
 	b := NewBusinessCalendar()
 	b.SetWorkHours(8*time.Hour+30*time.Minute, 18*time.Hour+15*time.Minute)
