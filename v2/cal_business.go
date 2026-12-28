@@ -102,6 +102,13 @@ func (c *BusinessCalendar) SetWorkday(day time.Weekday, workday bool) {
 	c.workday[day] = workday
 }
 
+// Workdays returns a copy of the configured workday flags, indexed by time.Weekday.
+// It ignores holidays and does not call WorkdayFunc, so a custom WorkdayFunc
+// can use c.Workdays()[date.Weekday()] to check the weekly schedule.
+func (c *BusinessCalendar) Workdays() [7]bool {
+	return c.workday
+}
+
 // SetWorkHours sets the start and end times for a workday.
 //
 // Only hours and minutes will be considered. The time component of start
