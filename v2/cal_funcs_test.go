@@ -308,6 +308,12 @@ func TestMaxTime(t *testing.T) {
 	}{
 		{[]time.Time{}, time.Time{}},
 		{[]time.Time{
+			time.Date(-1, 1, 1, 0, 0, 0, 0, time.UTC),
+			time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC)},
+			time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC)},
+		{[]time.Time{time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC)},
+			time.Date(0, 1, 1, 0, 0, 0, 0, time.UTC)},
+		{[]time.Time{
 			time.Date(2000, 1, 1, 12, 30, 0, 0, time.UTC),
 			time.Date(2001, 1, 1, 12, 30, 0, 0, time.UTC),
 			time.Date(2002, 1, 1, 12, 30, 0, 0, time.UTC)},

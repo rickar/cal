@@ -179,8 +179,11 @@ func ModifiedJulianDate(t time.Time) float64 {
 // MaxTime reports the maximum time in the given list. If the list is empty,
 // the zero value is returned.
 func MaxTime(ts ...time.Time) time.Time {
-	r := time.Time{}
-	for _, t := range ts {
+	if len(ts) == 0 {
+		return time.Time{}
+	}
+	r := ts[0]
+	for _, t := range ts[1:] {
 		if t.After(r) {
 			r = t
 		}
