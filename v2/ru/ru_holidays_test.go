@@ -3,6 +3,8 @@
 package ru
 
 import (
+	"fmt"
+	"sort"
 	"testing"
 	"time"
 
@@ -100,6 +102,44 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestNewYearHolidays(t *testing.T) {
+	tests := []struct {
+		y    int
+		want []int
+	}{
+		{1992, []int{1, 7}},
+		{1993, []int{1, 2, 7}},
+		{2004, []int{1, 2, 7}},
+		{2005, []int{1, 2, 3, 4, 5, 7}},
+		{2012, []int{1, 2, 3, 4, 5, 7}},
+		{2013, []int{1, 2, 3, 4, 5, 6, 7, 8}},
+		{2027, []int{1, 2, 3, 4, 5, 6, 7, 8}},
+	}
+
+	for _, test := range tests {
+		var got []int
+		for _, h := range Holidays {
+			if act, _ := h.Calc(test.y); !act.IsZero() && act.Month() == time.January {
+				got = append(got, act.Day())
+			}
+		}
+		sort.Ints(got)
+		if fmt.Sprint(got) != fmt.Sprint(test.want) {
+			t.Errorf("January %d: got holidays on %v, want %v", test.y, got, test.want)
+		}
+	}
+
+	// days that are also a substitute day of New Year or Christmas
+	c := &cal.Calendar{}
+	c.AddHoliday(Holidays...)
+	for _, date := range []time.Time{d(2023, 1, 2), d(2024, 1, 8)} {
+		act, _, h := c.IsHoliday(date)
+		if !act || h.Name != "Новогодние каникулы" {
+			t.Errorf("%s: got actual %v, want a New Year holiday", date.Format("2 January 2006"), act)
 		}
 	}
 }

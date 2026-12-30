@@ -26,6 +26,15 @@ var (
 		Observed: weekendAlt,
 	})
 
+	// NewYearHoliday2 to NewYearHoliday6 and NewYearHoliday8 are the other days
+	// of the New Year holidays.
+	NewYearHoliday2 = newYearHoliday(2, 1993)
+	NewYearHoliday3 = newYearHoliday(3, 2005)
+	NewYearHoliday4 = newYearHoliday(4, 2005)
+	NewYearHoliday5 = newYearHoliday(5, 2005)
+	NewYearHoliday6 = newYearHoliday(6, 2013)
+	NewYearHoliday8 = newYearHoliday(8, 2013)
+
 	// OrthodoxChristmas represents Orthodox Christmas on 7-Jan
 	OrthodoxChristmas = &cal.Holiday{
 		Name:     "Рождество Христово",
@@ -92,8 +101,16 @@ var (
 		Func:     cal.CalcDayOfMonth,
 	}
 
-	// Holidays provides a list of the standard national holidays
+	// Holidays provides a list of the standard national holidays.
+	// The New Year holidays come first, so that none of their days is reported
+	// as the substitute day of another holiday.
 	Holidays = []*cal.Holiday{
+		NewYearHoliday2,
+		NewYearHoliday3,
+		NewYearHoliday4,
+		NewYearHoliday5,
+		NewYearHoliday6,
+		NewYearHoliday8,
 		NewYear,
 		OrthodoxChristmas,
 		MilitaryDay,
@@ -104,3 +121,14 @@ var (
 		UnionDay,
 	}
 )
+
+func newYearHoliday(day, startYear int) *cal.Holiday {
+	return &cal.Holiday{
+		Name:      "Новогодние каникулы",
+		Type:      cal.ObservancePublic,
+		Month:     time.January,
+		Day:       day,
+		StartYear: startYear,
+		Func:      cal.CalcDayOfMonth,
+	}
+}
