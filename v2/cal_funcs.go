@@ -87,9 +87,10 @@ func IsWeekdayN(t time.Time, day time.Weekday, n int) bool {
 		return (tDay-1)/7 == (n - 1)
 	}
 
-	want := WeekdayN(tYear, tMonth, day, n)
-	wantYear, wantMonth, wantDay := want.Date()
-	return wantYear == tYear && wantMonth == tMonth && wantDay == tDay
+	// Count whole weeks to the end of t's calendar month. Use UTC for
+	// the month length so skipped dates in DefaultLoc have no effect.
+	lastDay := time.Date(tYear, tMonth+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	return n == -1-(lastDay-tDay)/7
 }
 
 // DayStart reports the start of the day in t (sets time fields zero).

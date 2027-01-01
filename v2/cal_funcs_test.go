@@ -148,6 +148,22 @@ func TestIsWeekdayN(t *testing.T) {
 	}
 }
 
+func TestIsWeekdayNIndependentOfDefaultLoc(t *testing.T) {
+	apia, err := time.LoadLocation("Pacific/Apia")
+	if err != nil {
+		t.Skip(err)
+	}
+	old := DefaultLoc
+	defer func() { DefaultLoc = old }()
+	DefaultLoc = apia
+
+	// Apia skipped this date, but it was the last Friday of December in UTC.
+	date := time.Date(2011, time.December, 30, 12, 0, 0, 0, time.UTC)
+	if !IsWeekdayN(date, time.Friday, -1) {
+		t.Error("expected December 30 to be the last Friday in UTC")
+	}
+}
+
 func TestDayStart(t *testing.T) {
 	val := time.Date(2016, 6, 12, 12, 30, 40, 1234, time.UTC)
 	got := DayStart(val)
