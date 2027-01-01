@@ -47,6 +47,10 @@ func TestHolidays(t *testing.T) {
 		{Frauentag, 2021, d(2021, 3, 8), d(2021, 3, 8)},
 		{Frauentag, 2022, d(2022, 3, 8), d(2022, 3, 8)},
 
+		{FrauentagMV, 2022, time.Time{}, time.Time{}},
+		{FrauentagMV, 2023, d(2023, 3, 8), d(2023, 3, 8)},
+		{FrauentagMV, 2024, d(2024, 3, 8), d(2024, 3, 8)},
+
 		{Karfreitag, 2015, d(2015, 4, 3), d(2015, 4, 3)},
 		{Karfreitag, 2016, d(2016, 3, 25), d(2016, 3, 25)},
 		{Karfreitag, 2017, d(2017, 4, 14), d(2017, 4, 14)},
@@ -201,6 +205,27 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestHolidaysMV_Frauentag(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(HolidaysMV...)
+
+	tests := []struct {
+		date time.Time
+		want bool
+	}{
+		{d(2022, 3, 8), true},  // Tuesday, not a holiday yet
+		{d(2023, 3, 8), false}, // Wednesday, first year as a holiday
+		{d(2024, 3, 8), false}, // Friday
+		{d(2024, 3, 7), true},  // Thursday
+	}
+
+	for _, test := range tests {
+		if got := c.IsWorkday(test.date); got != test.want {
+			t.Errorf("IsWorkday(%s): got: %t, want: %t", test.date.Format("2006-01-02"), got, test.want)
 		}
 	}
 }
