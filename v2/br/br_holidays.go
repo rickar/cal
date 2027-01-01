@@ -74,12 +74,13 @@ var (
 	// Natal represents Christmas Day on 25-Dec
 	Natal = aa.ChristmasDay.Clone(&cal.Holiday{Name: "Natal", Type: cal.ObservancePublic})
 
-	// ConscienciaNegra represents Black Awareness Day on 20-Nov
+	// ConscienciaNegra represents Black Awareness Day on 20-Nov, a national holiday since 2024
 	ConscienciaNegra = &cal.Holiday{
-		Name:  "Dia da Consciência Negra",
-		Month: time.November,
-		Day:   20,
-		Func:  cal.CalcDayOfMonth,
+		Name:      "Dia da Consciência Negra",
+		Month:     time.November,
+		Day:       20,
+		Func:      cal.CalcDayOfMonth,
+		StartYear: 2024,
 	}
 
 	// Holidays provides a list of the standard national holidays
