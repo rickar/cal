@@ -20,10 +20,12 @@ func TestHolidays(t *testing.T) {
 		wantAct time.Time
 		wantObs time.Time
 	}{
+		{NovaGodina, 2023, d(2023, 1, 1), d(2023, 1, 3)},
 		{NovaGodina, 2024, d(2024, 1, 1), d(2024, 1, 1)},
 		{NovaGodina, 2025, d(2025, 1, 1), d(2025, 1, 1)},
 		{NovaGodina, 2026, d(2026, 1, 1), d(2026, 1, 1)},
 
+		{DrugiDanNoveGodine, 2022, d(2022, 1, 2), d(2022, 1, 3)},
 		{DrugiDanNoveGodine, 2024, d(2024, 1, 2), d(2024, 1, 2)},
 		{DrugiDanNoveGodine, 2025, d(2025, 1, 2), d(2025, 1, 2)},
 		{DrugiDanNoveGodine, 2026, d(2026, 1, 2), d(2026, 1, 2)},
@@ -34,19 +36,26 @@ func TestHolidays(t *testing.T) {
 
 		{DanDrzavnosti, 2024, d(2024, 2, 15), d(2024, 2, 15)},
 		{DanDrzavnosti, 2025, d(2025, 2, 15), d(2025, 2, 15)},
-		{DanDrzavnosti, 2026, d(2026, 2, 15), d(2026, 2, 15)},
+		{DanDrzavnosti, 2026, d(2026, 2, 15), d(2026, 2, 17)},
 
+		{DrugiDanDrzavnosti, 2020, d(2020, 2, 16), d(2020, 2, 17)},
 		{DrugiDanDrzavnosti, 2024, d(2024, 2, 16), d(2024, 2, 16)},
-		{DrugiDanDrzavnosti, 2025, d(2025, 2, 16), d(2025, 2, 16)},
+		{DrugiDanDrzavnosti, 2025, d(2025, 2, 16), d(2025, 2, 17)},
 		{DrugiDanDrzavnosti, 2026, d(2026, 2, 16), d(2026, 2, 16)},
 
+		{PraznikRada, 2022, d(2022, 5, 1), d(2022, 5, 3)},
 		{PraznikRada, 2024, d(2024, 5, 1), d(2024, 5, 1)},
 		{PraznikRada, 2025, d(2025, 5, 1), d(2025, 5, 1)},
 		{PraznikRada, 2026, d(2026, 5, 1), d(2026, 5, 1)},
 
+		{DrugiDanPraznikaRada, 2021, d(2021, 5, 2), d(2021, 5, 3)},
 		{DrugiDanPraznikaRada, 2024, d(2024, 5, 2), d(2024, 5, 2)},
 		{DrugiDanPraznikaRada, 2025, d(2025, 5, 2), d(2025, 5, 2)},
 		{DrugiDanPraznikaRada, 2026, d(2026, 5, 2), d(2026, 5, 2)},
+
+		{PraznikRadaPosleVaskrsa, 2021, d(2021, 5, 4), d(2021, 5, 4)},
+		{PraznikRadaPosleVaskrsa, 2026, time.Time{}, time.Time{}},
+		{PraznikRadaPosleVaskrsa, 2027, d(2027, 5, 4), d(2027, 5, 4)},
 
 		{VelikiPetak, 2024, d(2024, 5, 3), d(2024, 5, 3)},
 		{VelikiPetak, 2025, d(2025, 4, 18), d(2025, 4, 18)},
@@ -60,6 +69,7 @@ func TestHolidays(t *testing.T) {
 		{VaskrsnjiPonedeljak, 2025, d(2025, 4, 21), d(2025, 4, 21)},
 		{VaskrsnjiPonedeljak, 2026, d(2026, 4, 13), d(2026, 4, 13)},
 
+		{DanPrimirja, 2018, d(2018, 11, 11), d(2018, 11, 12)},
 		{DanPrimirja, 2024, d(2024, 11, 11), d(2024, 11, 11)},
 		{DanPrimirja, 2025, d(2025, 11, 11), d(2025, 11, 11)},
 		{DanPrimirja, 2026, d(2026, 11, 11), d(2026, 11, 11)},
@@ -72,6 +82,40 @@ func TestHolidays(t *testing.T) {
 		}
 		if !gotObs.Equal(test.wantObs) {
 			t.Errorf("%s %d: got observed: %s, want: %s", test.h.Name, test.y, gotObs.String(), test.wantObs.String())
+		}
+	}
+}
+
+func TestWorkdaysAfterSunday(t *testing.T) {
+	c := cal.NewBusinessCalendar()
+	c.AddHoliday(Holidays...)
+
+	tests := []struct {
+		date time.Time
+		want bool
+	}{
+		// 1-Jan is a Sunday
+		{d(2023, 1, 2), false},
+		{d(2023, 1, 3), false},
+		{d(2023, 1, 4), true},
+		// 2-May is a Sunday and Orthodox Easter
+		{d(2021, 5, 3), false},
+		{d(2021, 5, 4), false},
+		{d(2021, 5, 5), true},
+		// 2-May is a Sunday a week after Orthodox Easter
+		{d(2038, 5, 3), false},
+		{d(2038, 5, 4), true},
+		// 15-Feb is a Sunday
+		{d(2026, 2, 16), false},
+		{d(2026, 2, 17), false},
+		{d(2026, 2, 18), true},
+		// 2-May is a Saturday, which doesn't move
+		{d(2026, 5, 4), true},
+	}
+
+	for _, test := range tests {
+		if got := c.IsWorkday(test.date); got != test.want {
+			t.Errorf("%s: got workday: %t, want: %t", test.date.Format("2006-01-02"), got, test.want)
 		}
 	}
 }
