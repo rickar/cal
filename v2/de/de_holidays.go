@@ -26,6 +26,9 @@ var (
 		Func:  cal.CalcDayOfMonth,
 	}
 
+	// FrauentagMV represents Women's Day on 8-Mar in Mecklenburg-Vorpommern, where it is a holiday since 2023
+	FrauentagMV = Frauentag.Clone(&cal.Holiday{StartYear: 2023})
+
 	// Karfreitag represents Good Friday on the Friday before Easter
 	Karfreitag = aa.GoodFriday.Clone(&cal.Holiday{Name: "Karfreitag", Type: cal.ObservancePublic})
 
@@ -241,6 +244,7 @@ var (
 	// HolidaysMV provides a list of holidays in the Mecklenburg-Vorpommern region
 	HolidaysMV = []*cal.Holiday{
 		Neujahr,
+		FrauentagMV,
 		Karfreitag,
 		Ostermontag,
 		TagderArbeit,
