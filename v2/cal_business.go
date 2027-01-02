@@ -258,7 +258,6 @@ func (c *BusinessCalendar) WorkdayN(year int, month time.Month, n int) int {
 // If n == 0, then the date is returned unchanged.
 // If n < 0, then the date returned is start - offset workdays.
 func (c *BusinessCalendar) WorkdaysFrom(start time.Time, offset int) time.Time {
-	date := start
 	var add int
 
 	if offset == 0 {
@@ -272,6 +271,10 @@ func (c *BusinessCalendar) WorkdaysFrom(start time.Time, offset int) time.Time {
 		offset = -offset
 	}
 
+	// Walk at noon so a skipped hour on an intervening day does not
+	// change the clock time on the destination workday.
+	year, month, day := start.Date()
+	date := time.Date(year, month, day, 12, 0, 0, 0, start.Location())
 	for ndays := 0; ndays < offset; {
 		date = date.AddDate(0, 0, add)
 		if c.IsWorkday(date) {
@@ -279,7 +282,9 @@ func (c *BusinessCalendar) WorkdaysFrom(start time.Time, offset int) time.Time {
 		}
 	}
 
-	return date
+	year, month, day = date.Date()
+	hour, minute, second := start.Clock()
+	return time.Date(year, month, day, hour, minute, second, start.Nanosecond(), start.Location())
 }
 
 // WorkHours reports the number of working hours for the given day.

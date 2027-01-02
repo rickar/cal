@@ -395,6 +395,23 @@ func TestWorkdayN(t *testing.T) {
 	}
 }
 
+func TestWorkdaysFromAcrossSpringForward(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := NewBusinessCalendar()
+	// Sunday skips 02:30, but that time exists on both workdays.
+	friday := time.Date(2024, time.March, 8, 2, 30, 15, 123, loc)
+	monday := time.Date(2024, time.March, 11, 2, 30, 15, 123, loc)
+	if got := c.WorkdaysFrom(friday, 1); got != monday {
+		t.Errorf("got %s, want %s", got, monday)
+	}
+	if got := c.WorkdaysFrom(monday, -1); got != friday {
+		t.Errorf("got %s, want %s", got, friday)
+	}
+}
+
 func TestWorkdaysFrom(t *testing.T) {
 	c := NewBusinessCalendar()
 	hol := &Holiday{
